@@ -24,9 +24,10 @@ existing Claude++ Tweaks in this workspace.
 
 Claude++ and the current Codex++ implementation use `SettingsPage.iconSvg` for a registered page's navigation icon;
 they do not automatically reuse `manifest.iconUrl` there. Match the existing Feishu to Codex Tweak pattern by
-embedding the exact `icon.png` bytes as a PNG data URL in a `20x20` `iconSvg` returned by `createSettingsPage()`.
-This keeps the management-page icon and dedicated-page navigation icon visually identical without changing the
-Claude++ runtime or applying new behavior to other Tweaks.
+generating a visually identical `128x128` PNG derivative from `icon.png` and embedding that smaller payload as a
+data URL in a `20x20` `iconSvg` returned by `createSettingsPage()`. Keep the derivative only in the source data URL;
+do not add a second runtime asset. This avoids embedding the 953,480-byte management icon and keeps the dedicated
+page icon visually synchronized without changing the Claude++ runtime or applying new behavior to other Tweaks.
 
 No Claude++ runtime, Tweak version, or unrelated functional behavior changes are required.
 
@@ -40,8 +41,8 @@ present and within the existing local-asset size limit.
 
 - Validate that `manifest.json` declares `./icon.png`.
 - Verify that `icon.png` is a readable `1024x1024` PNG and is no larger than the Claude++ 1 MiB local-asset limit.
-- Verify that the registered page exposes a `20x20` `iconSvg` whose embedded Base64 payload decodes byte-for-byte to
-  the root `icon.png`.
+- Verify that the registered page exposes a `20x20` `iconSvg` whose embedded Base64 payload decodes to a valid
+  `128x128` PNG.
 - Run the complete Tweak test suite and the Claude++ compatibility validator.
 - Confirm visually in Claude++ Settings that the icon appears beside `GPT Context Window` and remains readable at
   navigation size.
