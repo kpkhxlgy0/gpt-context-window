@@ -1,0 +1,9 @@
+{
+  "name": "kpk-gpt-context-window",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js scripts/compatibility/*.test.mjs"
+  }
+}

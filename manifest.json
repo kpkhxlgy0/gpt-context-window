@@ -1,0 +1,28 @@
+{
+  "id": "com.kpk.gpt-context-window",
+  "name": "GPT Context Window",
+  "version": "0.1.0",
+  "githubRepo": "kpkhxlgy0/gpt-context-window",
+  "description": "Configure Claude Desktop client-side context and automatic-compaction thresholds.",
+  "author": "KPK",
+  "tags": [
+    "gpt",
+    "context",
+    "compaction"
+  ],
+  "minRuntime": "0.2.4",
+  "scope": "both",
+  "main": "index.js",
+  "permissions": [
+    "ipc",
+    "settings",
+    "startup-environment"
+  ],
+  "startupEnvironment": {
+    "keys": [
+      "CLAUDE_CODE_MAX_CONTEXT_TOKENS",
+      "CLAUDE_CODE_AUTO_COMPACT_WINDOW",
+      "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE"
+    ]
+  }
+}
