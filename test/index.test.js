@@ -136,6 +136,21 @@ test("Renderer registers one settings page and disposes every listener", async (
   assert.equal(fixture.document.activeListenerCount(), 0);
 });
 
+test("Renderer settings page embeds the 128px Tweak icon for sidebar navigation", () => {
+  const fixture = rendererFixture();
+  const lifecycle = __test.startRenderer(fixture.api, { documentApi: fixture.document });
+
+  assert.match(fixture.registered.iconSvg, /<svg[^>]*width="20"[^>]*height="20"/);
+  const embedded = fixture.registered.iconSvg.match(/href="data:image\/png;base64,([^"]+)"/);
+  assert.ok(embedded);
+  const icon = Buffer.from(embedded[1], "base64");
+  assert.equal(icon.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+  assert.equal(icon.readUInt32BE(16), 128);
+  assert.equal(icon.readUInt32BE(20), 128);
+
+  lifecycle.stop();
+});
+
 test("Renderer first load shows disabled defaults and all environment keys without saving", async () => {
   const fixture = rendererFixture();
   const page = __test.createSettingsPage(fixture.api, { documentApi: fixture.document });
