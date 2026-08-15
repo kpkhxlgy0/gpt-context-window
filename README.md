@@ -8,7 +8,7 @@ to GPT through a service such as CC-Switch.
 ## Requirements
 
 - Windows 10 or newer.
-- Claude Code Desktop with [Claude++](https://github.com/kpkhxlgy0/ClaudePlusPlus) v0.2.4 or newer.
+- Claude Code Desktop with [Claude++](https://github.com/kpkhxlgy0/claude-plusplus) v0.2.4 or newer.
 
 End users do not need Node.js. Node.js 24 or newer is required only for development and compatibility tests.
 
@@ -79,10 +79,10 @@ pwsh -NoProfile -File .\scripts\test\TweakLink.Tests.ps1
 Validate against a Claude++ source checkout:
 
 ```powershell
-Set-Location D:\Unity\ClaudePlusPlus
+Set-Location D:\Unity\claude-plusplus
 node --import tsx `
-  D:\workspace\sgproj\FilePackages\gpt-context-window\scripts\compatibility\validate-claudeplusplus.mjs `
-  D:\Unity\ClaudePlusPlus D:\workspace\sgproj\FilePackages\gpt-context-window
+  D:\Unity\gpt-context-window\scripts\compatibility\validate-claudeplusplus.mjs `
+  D:\Unity\claude-plusplus D:\Unity\gpt-context-window
 ```
 
 Expected output:

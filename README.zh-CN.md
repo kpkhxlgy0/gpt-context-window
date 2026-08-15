@@ -8,7 +8,7 @@
 ## 环境要求
 
 - Windows 10 或更新版本。
-- 已安装 Claude Code Desktop 和 [Claude++](https://github.com/kpkhxlgy0/ClaudePlusPlus) v0.2.4 或更新版本。
+- 已安装 Claude Code Desktop 和 [Claude++](https://github.com/kpkhxlgy0/claude-plusplus) v0.2.4 或更新版本。
 
 普通用户不需要 Node.js。只有开发和兼容性测试需要 Node.js 24 或更新版本。
 
@@ -76,10 +76,10 @@ pwsh -NoProfile -File .\scripts\test\TweakLink.Tests.ps1
 使用 Claude++ 源码 checkout 做兼容性验证：
 
 ```powershell
-Set-Location D:\Unity\ClaudePlusPlus
+Set-Location D:\Unity\claude-plusplus
 node --import tsx `
-  D:\workspace\sgproj\FilePackages\gpt-context-window\scripts\compatibility\validate-claudeplusplus.mjs `
-  D:\Unity\ClaudePlusPlus D:\workspace\sgproj\FilePackages\gpt-context-window
+  D:\Unity\gpt-context-window\scripts\compatibility\validate-claudeplusplus.mjs `
+  D:\Unity\claude-plusplus D:\Unity\gpt-context-window
 ```
 
 预期输出：
