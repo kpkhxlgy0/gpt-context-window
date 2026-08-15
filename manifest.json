@@ -3,6 +3,7 @@
   "name": "GPT Context Window",
   "version": "0.1.0",
   "githubRepo": "kpkhxlgy0/gpt-context-window",
+  "iconUrl": "./icon.png",
   "description": "Configure Claude Desktop client-side context and automatic-compaction thresholds.",
   "author": "KPK",
   "tags": [
