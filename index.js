@@ -257,7 +257,15 @@ function createSettingsPage(api, injectedDeps = {}) {
       );
       saveButton.type = "button";
       saveButton.dataset.testid = "save";
-      actions.append(saveButton);
+      const restoreRecommendedButton = settingsElement(
+        documentApi,
+        "button",
+        "text-sm text-token-text-link-foreground hover:underline cursor-interaction",
+        "恢复推荐值",
+      );
+      restoreRecommendedButton.type = "button";
+      restoreRecommendedButton.dataset.testid = "restore-recommended";
+      actions.append(saveButton, restoreRecommendedButton);
 
       const restartActions = settingsElement(documentApi, "div", "mt-3 flex items-center gap-3");
       restartActions.dataset.testid = "restart-actions";
@@ -303,6 +311,12 @@ function createSettingsPage(api, injectedDeps = {}) {
       const clearErrors = () => {
         enabledError.textContent = "";
         for (const field of Object.values(fields)) field.error.textContent = "";
+      };
+
+      const restoreRecommended = () => {
+        setSettings({ ...DEFAULT_SETTINGS, enabled: enabled.checked });
+        clearErrors();
+        message.textContent = "已恢复推荐值，点击保存后生效";
       };
 
       const showErrors = (errors) => {
@@ -375,6 +389,7 @@ function createSettingsPage(api, injectedDeps = {}) {
       };
 
       listen(saveButton, "click", saveSettings);
+      listen(restoreRecommendedButton, "click", restoreRecommended);
       listen(laterButton, "click", () => { restartActions.hidden = true; });
       listen(restartButton, "click", relaunch);
       void loadSettings();

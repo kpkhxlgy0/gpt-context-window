@@ -169,6 +169,31 @@ test("Renderer field validation blocks IPC save and reports only the invalid fie
   dispose();
 });
 
+test("Renderer restores recommended values without saving or changing enable state", async () => {
+  const fixture = rendererFixture();
+  const page = __test.createSettingsPage(fixture.api, { documentApi: fixture.document });
+  const dispose = page.render(fixture.root);
+  await fixture.flush();
+  fixture.get("enabled").checked = true;
+  fixture.get("max-context-tokens").value = "310000";
+  fixture.get("auto-compact-window").value = "270000";
+  fixture.get("auto-compact-pct").value = "101";
+  await fixture.get("save").dispatch("click");
+  assert.match(fixture.get("auto-compact-pct-error").textContent, /1 到 100/);
+  const callsBeforeRestore = fixture.calls.length;
+
+  await fixture.get("restore-recommended").dispatch("click");
+
+  assert.equal(fixture.get("enabled").checked, true);
+  assert.equal(fixture.get("max-context-tokens").value, "272000");
+  assert.equal(fixture.get("auto-compact-window").value, "250000");
+  assert.equal(fixture.get("auto-compact-pct").value, "85");
+  assert.equal(fixture.get("auto-compact-pct-error").textContent, "");
+  assert.equal(fixture.get("message").textContent, "已恢复推荐值，点击保存后生效");
+  assert.equal(fixture.calls.length, callsBeforeRestore);
+  dispose();
+});
+
 test("Renderer saves normalized values and keeps restart-required visible after Later", async () => {
   const fixture = rendererFixture({
     onSave(settings) {
